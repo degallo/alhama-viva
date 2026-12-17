@@ -31,7 +31,19 @@ function azar(semilla: number) {
 
 const elige = <T,>(r: () => number, xs: T[]) => xs[Math.floor(r() * xs.length)];
 
+const porSeccion: Record<string, TipoIlustracion> = {
+  'coworking-termadomo': 'espacio-trabajo',
+  'centro-salud': 'fachada',
+  colegio: 'fachada',
+  'calle-encalada': 'fachada',
+  'casco-historico': 'fachada',
+  mercado: 'exterior',
+  balneario: 'exterior',
+  sierra: 'exterior',
+};
+
 export function tipoDesdeClave(clave: string): TipoIlustracion {
+  if (porSeccion[clave]) return porSeccion[clave];
   const parte = clave.includes('/') ? clave.split('/')[1] : clave;
   if (parte === 'fachada' || parte === 'salon' || parte === 'espacio-trabajo' || parte === 'exterior' || parte === 'dormitorio') return parte;
   return 'pueblo';

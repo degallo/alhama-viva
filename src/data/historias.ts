@@ -56,7 +56,7 @@ export const historias: Historia[] = [
   },
   {
     slug: 'carmen-anfitriona',
-    titulo: 'Carmen: "Abrir la casa fue lo fácil"',
+    titulo: 'Carmen: «Abrir la casa fue lo fácil»',
     fecha: '2027-06-10',
     tipo: 'Anfitriones',
     entradilla: 'La casa de sus padres llevaba seis años cerrada. Ahora tiene dos viviendas en el programa y una lista de espera.',

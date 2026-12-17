@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { Suspense, useEffect, useState } from 'react';
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
 import { Logo } from './comunes';
 import { useDemo } from '../store';
@@ -51,7 +51,9 @@ export function Layout() {
         </div>
       </header>
       <main id="contenido" tabIndex={-1} style={{ outline: 'none' }}>
-        <Outlet />
+        <Suspense fallback={<div className="contenedor seccion" aria-busy="true" />}>
+          <Outlet />
+        </Suspense>
       </main>
       <Pie />
       {aviso && (

@@ -1,4 +1,4 @@
-import { StrictMode } from 'react';
+import { StrictMode, lazy } from 'react';
 import { createRoot } from 'react-dom/client';
 import { HashRouter, Route, Routes } from 'react-router-dom';
 import './styles/global.css';
@@ -7,14 +7,21 @@ import { Layout } from './components/Layout';
 import Inicio from './pages/Inicio';
 import Casas from './pages/Casas';
 import CasaFicha from './pages/CasaFicha';
-import OfreceCasa from './pages/OfreceCasa';
-import Prueba from './pages/Prueba';
-import Panel from './pages/Panel';
-import Vivir from './pages/Vivir';
-import Acogida from './pages/Acogida';
-import { Historias, Historia } from './pages/Historias';
-import Transparencia from './pages/Transparencia';
-import { Proyecto, Preguntas, Contacto, Privacidad, NoEncontrada } from './pages/Varias';
+
+// El resto de páginas se cargan al visitarlas
+const OfreceCasa = lazy(() => import('./pages/OfreceCasa'));
+const Prueba = lazy(() => import('./pages/Prueba'));
+const Panel = lazy(() => import('./pages/Panel'));
+const Vivir = lazy(() => import('./pages/Vivir'));
+const Acogida = lazy(() => import('./pages/Acogida'));
+const Historias = lazy(() => import('./pages/Historias').then((m) => ({ default: m.Historias })));
+const Historia = lazy(() => import('./pages/Historias').then((m) => ({ default: m.Historia })));
+const Transparencia = lazy(() => import('./pages/Transparencia'));
+const Proyecto = lazy(() => import('./pages/Varias').then((m) => ({ default: m.Proyecto })));
+const Preguntas = lazy(() => import('./pages/Varias').then((m) => ({ default: m.Preguntas })));
+const Contacto = lazy(() => import('./pages/Varias').then((m) => ({ default: m.Contacto })));
+const Privacidad = lazy(() => import('./pages/Varias').then((m) => ({ default: m.Privacidad })));
+const NoEncontrada = lazy(() => import('./pages/Varias').then((m) => ({ default: m.NoEncontrada })));
 
 
 createRoot(document.getElementById('root')!).render(

@@ -53,27 +53,27 @@ export default function Transparencia() {
           <h2 id="calendario">Calendario del piloto</h2>
           <div className="cronograma" role="table" aria-label="Fases del piloto por meses">
             <div className="cronograma__fila cronograma__meses" role="row">
-              <span role="columnheader" className="sr-only">Fase</span>
+              <span role="columnheader" style={{ gridRow: 1, gridColumn: 1 }}><span className="sr-only">Fase</span></span>
               {Array.from({ length: 12 }, (_, i) => (
-                <span role="columnheader" key={i} className={i + 1 === campana.mesActual ? 'hoy' : ''}>{i + 1}</span>
+                <span role="columnheader" key={i} className={i + 1 === campana.mesActual ? 'hoy' : ''} style={{ gridRow: 1, gridColumn: i + 2 }}>{i + 1}</span>
               ))}
             </div>
-            {fases.map((f) => (
+            {fases.map((f, fi) => (
               <div className="cronograma__fila" role="row" key={f.nombre}>
-                <span role="rowheader" className="cronograma__nombre">
+                <span role="rowheader" className="cronograma__nombre" style={{ gridRow: fi + 2, gridColumn: 1 }}>
                   <b>{f.nombre}</b>
                   <small>{f.acciones}</small>
                 </span>
                 <span
                   role="cell"
                   className={`cronograma__barra ${campana.mesActual > f.meses[1] ? 'hecha' : campana.mesActual >= f.meses[0] ? 'actual' : ''}`}
-                  style={{ gridColumn: `${f.meses[0] + 1} / ${f.meses[1] + 2}` }}
+                  style={{ gridRow: fi + 2, gridColumn: `${f.meses[0] + 1} / ${f.meses[1] + 2}` }}
                 >
                   <span className="sr-only">Meses {f.meses[0]} a {f.meses[1]}</span>
                 </span>
               </div>
             ))}
-            <div className="cronograma__hoy" style={{ gridColumn: `${campana.mesActual + 1}` }} aria-hidden="true" />
+            <div className="cronograma__hoy" style={{ gridRow: `2 / ${fases.length + 2}`, gridColumn: `${campana.mesActual + 1}` }} aria-hidden="true" />
           </div>
           <p className="peq suave">El mes {campana.mesActual} está marcado. Piloto ficticio de enero a diciembre de 2027.</p>
         </div>
