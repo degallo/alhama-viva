@@ -200,6 +200,7 @@ export default function Inicio() {
               <source src={`${base}video/alhama-viva-e3.mp4`} type="video/mp4" />
             </video>
             <p className="peq suave">El vídeo de la campaña: por qué Alhama, a quién se dirige y cómo funciona la estancia (3 min).</p>
+            <Link to="/presentacion" className="boton boton--secundario boton--peq">Ver la presentación del proyecto</Link>
           </div>
           <div>
             <h2 id="agenda-titulo">Próximas actividades</h2>

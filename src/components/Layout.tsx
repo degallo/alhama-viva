@@ -11,6 +11,7 @@ const enlaces = [
   { a: '/acogida', texto: 'Red de acogida' },
   { a: '/historias', texto: 'Historias' },
   { a: '/transparencia', texto: 'Transparencia' },
+  { a: '/presentacion', texto: 'Presentación' },
 ];
 
 export function Layout() {
@@ -83,6 +84,7 @@ function Pie() {
               <li><Link to="/prueba">Quiero probar Alhama</Link></li>
               <li><Link to="/vivir-en-alhama">Vivir en Alhama</Link></li>
               <li><Link to="/preguntas">Preguntas frecuentes</Link></li>
+              <li><Link to="/presentacion">Presentación del proyecto</Link></li>
             </ul>
           </div>
           <div>

@@ -1,4 +1,4 @@
-import { StrictMode, lazy } from 'react';
+import { StrictMode, Suspense, lazy } from 'react';
 import { createRoot } from 'react-dom/client';
 import { HashRouter, Route, Routes } from 'react-router-dom';
 import './styles/global.css';
@@ -21,6 +21,7 @@ const Proyecto = lazy(() => import('./pages/Varias').then((m) => ({ default: m.P
 const Preguntas = lazy(() => import('./pages/Varias').then((m) => ({ default: m.Preguntas })));
 const Contacto = lazy(() => import('./pages/Varias').then((m) => ({ default: m.Contacto })));
 const Privacidad = lazy(() => import('./pages/Varias').then((m) => ({ default: m.Privacidad })));
+const Presentacion = lazy(() => import('./pages/presentacion/Presentacion'));
 const NoEncontrada = lazy(() => import('./pages/Varias').then((m) => ({ default: m.NoEncontrada })));
 
 
@@ -28,6 +29,7 @@ createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <HashRouter>
       <Routes>
+        <Route path="presentacion/:n?" element={<Suspense fallback={<div className="pres" />}><Presentacion /></Suspense>} />
         <Route element={<Layout />}>
           <Route index element={<Inicio />} />
           <Route path="casas" element={<Casas />} />

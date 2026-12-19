@@ -11,6 +11,7 @@ export function Proyecto() {
     <>
       <CabeceraPagina etiqueta="Sobre el proyecto" titulo="Un proyecto de marketing social para que Alhama gane vecinos">
         Alhama Viva nace en la asignatura Marketing Social y Político de la Universidad de Granada. Esta web es el prototipo del canal principal de la campaña, simulada en plena marcha.
+        <p style={{ marginTop: 20 }}><Link to="/presentacion" className="boton boton--principal">Ver la presentación interactiva</Link></p>
       </CabeceraPagina>
       <section className="contenedor estrecho articulo__cuerpo">
         <h2 className="h3">Qué queremos conseguir</h2>
