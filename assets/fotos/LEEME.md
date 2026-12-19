@@ -10,6 +10,11 @@ Nombres sugeridos (así Claude Code las encuentra sin preguntar):
 - `iglesia-encarnacion.jpg`, `balneario.jpg`, `sierra.jpg`, `rio.jpg`
 - `coworking-termadomo.jpg`, `centro-salud.jpg`, `colegio.jpg`, `mercado.jpg`
 
+## Fotos que ya están (de Jorge Velasco)
+- `hero-alhama-atardecer.jpg` (portada), `tajo.jpg`, `plaza.jpg`, `casco-historico.jpg`, `sierra.jpg`
+- `pueblo-nevado.jpg`, `carretera-noche.jpg`, `ventana-abierta.jpg`, `puente.jpg`, `puerta-balcon.jpg`, `tajo-noche.jpg` (historias y cabeceras de página)
+- El crédito sale en el pie de la web y sobre cada foto grande. Se cambia en `src/data/fotos.ts` (`creditoFotos`).
+
 ## Casas (una carpeta por casa, de casa-01 a casa-10)
 - `casa-01/fachada.jpg`, `casa-01/salon.jpg`, `casa-01/espacio-trabajo.jpg`, `casa-01/dormitorio.jpg`, `casa-01/exterior.jpg` (patio, terraza o vistas)
 

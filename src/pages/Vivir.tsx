@@ -9,7 +9,7 @@ export default function Vivir() {
 
   return (
     <>
-      <CabeceraPagina etiqueta="Vivir en Alhama" titulo="Cómo es el día a día, con lo bueno y lo que cuesta">
+      <CabeceraPagina etiqueta="Vivir en Alhama" titulo="Cómo es el día a día, con lo bueno y lo que cuesta" fotoClave="sierra" fotoPos="center 35%">
         Alhama es cabecera de comarca: su centro de salud, sus colegios y su instituto dan servicio también a los pueblos de alrededor. Está a 46,8 km de Granada, entre la sierra y los Tajos.
       </CabeceraPagina>
 

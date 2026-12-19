@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
-import { foto, altCasa, textosAlternativos } from '../data/fotos';
+import { foto, altCasa, textosAlternativos, creditoFotos } from '../data/fotos';
 import { Ilustracion, tipoDesdeClave } from './Ilustracion';
 import type { Anfitrion, Casa, EstadoCasa } from '../data/tipos';
 import { nombreMes } from '../data/campana';
@@ -171,9 +171,16 @@ export function Luces({ actual, objetivo, enCurso = 0, etiqueta }: { actual: num
 }
 
 /* ---------- Cabecera de página interior ---------- */
-export function CabeceraPagina({ etiqueta, titulo, children }: { etiqueta?: string; titulo: string; children?: ReactNode }) {
+export function CabeceraPagina({ etiqueta, titulo, children, fotoClave, fotoPos = 'center' }: { etiqueta?: string; titulo: string; children?: ReactNode; fotoClave?: string; fotoPos?: string }) {
+  const src = fotoClave ? foto(fotoClave) : null;
   return (
-    <header className="pagina-cabecera">
+    <header className={src ? 'pagina-cabecera pagina-cabecera--foto' : 'pagina-cabecera'}>
+      {src && (
+        <>
+          <img className="pagina-cabecera__foto" src={src} alt="" aria-hidden="true" decoding="async" style={{ objectPosition: fotoPos }} />
+          <span className="credito-foto">Foto: {creditoFotos}</span>
+        </>
+      )}
       <div className="contenedor">
         {etiqueta && <span className="etiqueta">{etiqueta}</span>}
         <h1>{titulo}</h1>

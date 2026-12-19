@@ -3,6 +3,7 @@ import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
 import { Logo } from './comunes';
 import { useDemo } from '../store';
 import { campana } from '../data/campana';
+import { creditoFotos } from '../data/fotos';
 
 const enlaces = [
   { a: '/casas', texto: 'Casas' },
@@ -108,7 +109,7 @@ function Pie() {
             <Link to="/proyecto">Sobre el proyecto</Link> · <Link to="/transparencia">Transparencia</Link> · <Link to="/privacidad">Privacidad</Link>
           </p>
           <p className="mb-0">
-            Prototipo académico de la asignatura Marketing Social y Político, Universidad de Granada, Grupo 14. No es una web oficial y no recoge datos: todo lo que escribes se queda en tu navegador.
+            Prototipo académico de la asignatura Marketing Social y Político, Universidad de Granada, Grupo 14. No es una web oficial y no recoge datos: todo lo que escribes se queda en tu navegador. Fotografías de Alhama: {creditoFotos}.
           </p>
         </div>
       </div>

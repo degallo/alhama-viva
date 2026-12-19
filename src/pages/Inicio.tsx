@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { PuebloNocturno } from '../components/PuebloNocturno';
 import { CasaTarjeta, Contador, Luces, useTitulo, fechaLarga, Imagen, formatear } from '../components/comunes';
 import { campana, cifras, fuentes } from '../data/campana';
+import { foto, textosAlternativos, creditoFotos } from '../data/fotos';
 import { useDemo } from '../store';
 import { agenda } from '../data/agenda';
 import { preguntas } from '../data/faq';
@@ -14,11 +15,18 @@ export default function Inicio() {
   const ind = campana.indicadores;
   const base = import.meta.env.BASE_URL;
   const historia = historias[0];
+  const fotoHero = foto('hero-alhama-atardecer');
 
   return (
     <>
       {/* HERO */}
-      <section className="hero" aria-labelledby="hero-titulo">
+      <section className={fotoHero ? 'hero hero--foto' : 'hero'} aria-labelledby="hero-titulo">
+        {fotoHero && (
+          <>
+            <img className="hero__foto" src={fotoHero} alt={textosAlternativos['hero-alhama-atardecer']} fetchPriority="high" decoding="async" />
+            <span className="credito-foto">Foto: {creditoFotos}</span>
+          </>
+        )}
         <div className="contenedor hero__fila">
           <div className="hero__texto">
             <h1 id="hero-titulo">Antes de mudarte, prueba Alhama.</h1>
@@ -30,13 +38,19 @@ export default function Inicio() {
               <Link to="/ofrece-tu-casa" className="boton boton--secundario">Ofrecer mi casa</Link>
             </div>
             <p className="hero__pie">
-              Cada ventana encendida es un hogar de Granada que ya ha venido a conocer Alhama este año. Van <b>{ind.visitas.actual}</b>.
+              {fotoHero ? (
+                <>Este año ya han venido a conocer Alhama <b>{ind.visitas.actual}</b> hogares de Granada.</>
+              ) : (
+                <>Cada ventana encendida es un hogar de Granada que ya ha venido a conocer Alhama este año. Van <b>{ind.visitas.actual}</b>.</>
+              )}
             </p>
           </div>
         </div>
-        <div className="hero__pueblo">
-          <PuebloNocturno encendidas={ind.visitas.actual} />
-        </div>
+        {!fotoHero && (
+          <div className="hero__pueblo">
+            <PuebloNocturno encendidas={ind.visitas.actual} />
+          </div>
+        )}
       </section>
 
       {/* CIFRAS */}

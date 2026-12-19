@@ -11,15 +11,24 @@ export function foto(clave: string, pequena = false): string | null {
   return `${base}fotos/${clave}${pequena ? '-600' : ''}.webp`;
 }
 
+// Autor de las fotografías reales de Alhama que hay en assets/fotos.
+export const creditoFotos = 'Jorge Velasco';
+
 export const textosAlternativos: Record<string, string> = {
-  'hero-alhama-atardecer': 'Vista de Alhama de Granada al atardecer',
-  tajo: 'Los Tajos de Alhama',
-  'casco-historico': 'Calle del casco histórico de Alhama',
+  'hero-alhama-atardecer': 'Alhama de Granada al anochecer, con la iglesia iluminada y la sierra nevada al fondo',
+  tajo: 'Tajos y olivos en el entorno de Alhama en otoño',
+  'casco-historico': 'Callejón empedrado del casco histórico de Alhama de noche',
   'calle-encalada': 'Calle encalada de Alhama',
-  plaza: 'Plaza de Alhama',
+  plaza: 'Fuente de piedra en el casco de Alhama',
+  'pueblo-nevado': 'Alhama nevada, con la torre de la iglesia sobre el tajo',
+  'carretera-noche': 'Carretera de entrada a Alhama de noche, con las estelas de luz de los coches',
+  'ventana-abierta': 'Ventana abierta de una casa antigua con vistas a los olivares',
+  puente: 'Puente de piedra sobre el río, entre árboles',
+  'puerta-balcon': 'Puerta abierta a un balcón con vistas a los tejados y los olivares',
+  'tajo-noche': 'Alhama iluminada de noche vista desde los Tajos',
   'iglesia-encarnacion': 'Iglesia de la Encarnación',
   balneario: 'Entorno del Balneario de Alhama',
-  sierra: 'Sierra junto a Alhama',
+  sierra: 'Alhama y sus olivares nevados, con la sierra al fondo',
   'coworking-termadomo': 'Coworking municipal Termadomo',
   'centro-salud': 'Centro de salud',
   colegio: 'Colegio',

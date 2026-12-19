@@ -86,4 +86,4 @@ Faltaría para ponerlo en marcha:
 - **Protección de datos**: registro de actividades de tratamiento, consentimientos, plazos de conservación y derechos (RGPD y LOPDGDD).
 - **Moderación** de fichas, fotos y mensajes, y canal de incidencias.
 - **Notificaciones** por correo o SMS, firma electrónica del documento de condiciones y tramitación de la ayuda.
-- Fotos reales de Alhama y de cada vivienda, con permiso de sus autores.
+- Fotos reales de cada vivienda, con permiso de sus propietarios (las fotos del pueblo ya son reales: Jorge Velasco).

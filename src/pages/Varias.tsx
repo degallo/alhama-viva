@@ -9,7 +9,7 @@ export function Proyecto() {
   useTitulo('Sobre el proyecto', 'Alhama Viva es un proyecto académico de marketing social de la Universidad de Granada.');
   return (
     <>
-      <CabeceraPagina etiqueta="Sobre el proyecto" titulo="Un proyecto de marketing social para que Alhama gane vecinos">
+      <CabeceraPagina etiqueta="Sobre el proyecto" titulo="Un proyecto de marketing social para que Alhama gane vecinos" fotoClave="tajo-noche" fotoPos="center 60%">
         Alhama Viva nace en la asignatura Marketing Social y Político de la Universidad de Granada. Esta web es el prototipo del canal principal de la campaña, simulada en plena marcha.
       </CabeceraPagina>
       <section className="contenedor estrecho articulo__cuerpo">

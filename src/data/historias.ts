@@ -23,7 +23,7 @@ export const historias: Historia[] = [
       'Lo que más les costó: los días de Dani en Granada. "Casi cincuenta kilómetros de coche se hacen largos en invierno, eso lo tenemos claro. Pero nos compensa", dice él.',
       'Elena, la intermediaria municipal, les acompañó a firmar el contrato y a hacer el empadronamiento. Y Antonio les ha invitado a la fiesta de su calle.',
     ],
-    foto: 'tajo',
+    foto: 'pueblo-nevado',
     semilla: 2,
   },
   {
@@ -37,7 +37,7 @@ export const historias: Historia[] = [
       '"Vinimos sabiendo que podía no salir, y eso nos quitó presión", explica Nuria. "Nos llevamos un mes muy bonito y a Pilar, nuestra anfitriona, como amiga."',
       'Desde la campaña lo decimos claro: la estancia de prueba sirve para decidir con información de verdad. Si la respuesta es que no, la prueba ha funcionado igual. Su experiencia nos ha servido para añadir a las fichas los tiempos de trayecto en hora punta.',
     ],
-    foto: 'calle-encalada',
+    foto: 'carretera-noche',
     semilla: 8,
   },
   {
@@ -65,7 +65,7 @@ export const historias: Historia[] = [
       'Con Alhama Viva, la ventanilla municipal visita la vivienda, firma con ella las condiciones y conoce a cada hogar antes de que llegue. "Elena hace de ese conocido que te avala. Con eso me basta."',
       'Lo difícil, dice, ha sido otra cosa: "Ponerle precio. Yo no quería hacer negocio, quería que la casa tuviera vida. Al final lo pusimos entre los dos, con la ventanilla."',
     ],
-    foto: 'casco-historico',
+    foto: 'ventana-abierta',
     semilla: 1,
   },
   {
@@ -79,7 +79,7 @@ export const historias: Historia[] = [
       'Después, tres casas abiertas con sus anfitriones, el colegio, el centro de salud por fuera y el coworking. Comida en el pueblo, cada uno lo suyo, y paseo por los Tajos.',
       'De esos siete hogares, cuatro han pedido estancia. La próxima visita es el sábado 31 de julio.',
     ],
-    foto: 'hero-alhama-atardecer',
+    foto: 'casco-historico',
     semilla: 5,
   },
   {
@@ -94,7 +94,7 @@ export const historias: Historia[] = [
       'También hemos aprendido que la conexión fuera del núcleo hay que medirla casa por casa. Por eso el cortijo de la vega sigue sin publicarse.',
       'Todas las cifras, el presupuesto ejecutado y el calendario están en la página de transparencia.',
     ],
-    foto: 'plaza',
+    foto: 'sierra',
     semilla: 6,
   },
 ];
