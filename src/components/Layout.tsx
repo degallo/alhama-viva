@@ -107,10 +107,10 @@ function Pie() {
         <div className="pie__legal">
           <p>
             Socios de la campaña (simulados): Ayuntamiento de Alhama de Granada, propietarios de viviendas y asociaciones locales.{' '}
-            <Link to="/proyecto">Sobre el proyecto</Link> · <Link to="/transparencia">Transparencia</Link> · <Link to="/privacidad">Privacidad</Link>
+            <Link to="/proyecto">Sobre el proyecto</Link> · <Link to="/transparencia">Transparencia</Link> · <Link to="/privacidad">Privacidad</Link> · <Link to="/creditos">Fuentes y créditos</Link>
           </p>
           <p className="mb-0">
-            Prototipo académico de la asignatura Marketing Social y Político, Universidad de Granada, Grupo 14. No es una web oficial y no recoge datos: todo lo que escribes se queda en tu navegador.
+            Fotografías: Jorge Velasco. Prototipo académico de la asignatura Marketing Social y Político, Universidad de Granada, Grupo 14. No es una web oficial y no recoge datos: todo lo que escribes se queda en tu navegador.
           </p>
         </div>
       </div>

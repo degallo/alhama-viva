@@ -44,7 +44,7 @@ export const casasIniciales: Casa[] = [
     estado: 'publicada',
     verificacion: verificada('2027-04-22', 541),
     coords: [37.0071, -3.9889],
-    fotos: ['casa-01/fachada', 'casa-01/salon', 'casa-01/espacio-trabajo', 'casa-01/exterior'],
+    fotos: ['puerta', 'calle-noche', 'ventana', 'iglesia-nieve'],
     semilla: 1,
   },
   {
@@ -73,7 +73,7 @@ export const casasIniciales: Casa[] = [
     estado: 'publicada',
     verificacion: verificada('2027-04-25', 287),
     coords: [37.0052, -3.9874],
-    fotos: ['casa-02/fachada', 'casa-02/salon', 'casa-02/espacio-trabajo', 'casa-02/exterior'],
+    fotos: ['tajo', 'cueva-noche', 'ventana-bn', 'puerta'],
     semilla: 2,
   },
   {
@@ -102,7 +102,7 @@ export const casasIniciales: Casa[] = [
     estado: 'publicada',
     verificacion: verificada('2027-05-03', 912),
     coords: [37.0064, -3.9903],
-    fotos: ['casa-03/fachada', 'casa-03/salon', 'casa-03/espacio-trabajo', 'casa-03/exterior'],
+    fotos: ['calle-noche', 'iglesia-nieve', 'ventana', 'fuente-bn'],
     semilla: 3,
   },
   {
@@ -131,7 +131,7 @@ export const casasIniciales: Casa[] = [
     estado: 'publicada',
     verificacion: verificada('2027-05-10', 82, 'Conexión medida en la galería a las 11:00. Suficiente para videollamadas.'),
     coords: [37.0118, -3.9978],
-    fotos: ['casa-04/fachada', 'casa-04/salon', 'casa-04/espacio-trabajo', 'casa-04/exterior'],
+    fotos: ['olivar-nieve', 'sierra-nieve', 'puerta', 'ventana'],
     semilla: 4,
   },
   {
@@ -160,7 +160,7 @@ export const casasIniciales: Casa[] = [
     estado: 'pendiente',
     verificacion: null,
     coords: [37.0215, -4.0172],
-    fotos: ['casa-05/fachada', 'casa-05/salon', 'casa-05/espacio-trabajo', 'casa-05/exterior'],
+    fotos: ['sierra-nieve', 'olivar-nieve', 'tajo', 'noche-sierra'],
     semilla: 5,
   },
   {
@@ -189,7 +189,7 @@ export const casasIniciales: Casa[] = [
     estado: 'reservada',
     verificacion: verificada('2027-05-28', 563),
     coords: [37.0081, -3.9921],
-    fotos: ['casa-06/fachada', 'casa-06/salon', 'casa-06/espacio-trabajo', 'casa-06/exterior'],
+    fotos: ['noche-sierra', 'sierra-nieve', 'ventana', 'calle-noche'],
     semilla: 6,
   },
   {
@@ -218,7 +218,7 @@ export const casasIniciales: Casa[] = [
     estado: 'en-estancia',
     verificacion: verificada('2027-04-29', 588),
     coords: [37.0045, -3.9925],
-    fotos: ['casa-07/fachada', 'casa-07/salon', 'casa-07/espacio-trabajo', 'casa-07/exterior'],
+    fotos: ['iglesia-nieve', 'puerta', 'fuente-bn', 'olivar-nieve'],
     semilla: 7,
   },
   {
@@ -247,7 +247,7 @@ export const casasIniciales: Casa[] = [
     estado: 'publicada',
     verificacion: verificada('2027-06-02', 274),
     coords: [37.0058, -3.9881],
-    fotos: ['casa-08/fachada', 'casa-08/salon', 'casa-08/espacio-trabajo', 'casa-08/exterior'],
+    fotos: ['ventana-bn', 'calle-noche', 'puerta', 'fuente-bn'],
     semilla: 8,
   },
   {
@@ -276,7 +276,7 @@ export const casasIniciales: Casa[] = [
     estado: 'en-estancia',
     verificacion: verificada('2027-05-15', 61, 'Medido en la planta alta. Videollamadas estables; subidas grandes, mejor en el coworking.'),
     coords: [37.0262, -3.9839],
-    fotos: ['casa-09/fachada', 'casa-09/salon', 'casa-09/espacio-trabajo', 'casa-09/exterior'],
+    fotos: ['cueva-noche', 'tajo', 'ventana', 'olivar-nieve'],
     semilla: 9,
   },
 ];

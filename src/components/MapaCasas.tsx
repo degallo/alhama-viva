@@ -20,9 +20,10 @@ export default function MapaCasas({ casas, alto = 520 }: { casas: Casa[]; alto?:
             center={c.coords}
             radius={140}
             pathOptions={{
-              color: c.estado === 'publicada' ? '#2a7178' : c.estado === 'pendiente' ? '#c98f1d' : '#b4471f',
-              fillColor: c.estado === 'publicada' ? '#5fb3ba' : c.estado === 'pendiente' ? '#f2b84b' : '#e8704a',
-              fillOpacity: 0.35,
+              color: '#161616',
+              fillColor: c.estado === 'publicada' ? '#161616' : c.estado === 'pendiente' ? '#ffffff' : '#8c8c8c',
+              fillOpacity: c.estado === 'pendiente' ? 0.6 : 0.45,
+              dashArray: c.estado === 'pendiente' ? '4 4' : undefined,
               weight: 2,
             }}
           >

@@ -172,7 +172,7 @@ export default function OfreceCasa() {
 
   return (
     <>
-      <CabeceraPagina etiqueta="Para vecinos de Alhama" titulo="Abre tu casa un mes a quien viene a probar">
+      <CabeceraPagina etiqueta="Para vecinos de Alhama" titulo="Abre tu casa un mes a quien viene a probar" foto="ventana" posicion="50% 45%">
         Muchas casas siguen cerradas porque da reparo alquilar a alguien que no conoces. Aquí no llegas solo: la ventanilla municipal hace de ese conocido que avala a cada hogar.
       </CabeceraPagina>
 

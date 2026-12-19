@@ -20,7 +20,7 @@ Web publicada: https://degallo.github.io/alhama-viva/
 | Red de acogida | `#/acogida` | Intermediaria, vecinos anfitriones, hacerse anfitrión sin casa y agenda |
 | Historias | `#/historias` | Diario de la campaña |
 | Transparencia | `#/transparencia` | Indicadores frente a objetivos, calendario, presupuesto de 4.700 € y compromisos éticos |
-| Presentación | `#/presentacion` | Las 15 diapositivas del Grupo 14 rehechas como pantallas interactivas: cifras animadas, el pueblo que se apaga, puentes de capital social, cartas del mix que se giran, presupuesto filtrable, la web navegable dentro de la diapositiva, votación de encuadres y cierre con las luces del pueblo. Flechas o deslizar para avanzar, F pantalla completa, I índice. El PDF original se descarga desde la barra |
+| Presentación | `#/presentacion` | Las 16 diapositivas de la presentación final, con el mismo diseño y fotos, y algo que pulsar en cada una: cifras que cuentan, las luces del pueblo de 1950 a 2025, la puerta que se abre, las dudas del hogar con su respuesta, el puente del capital social, las cinco palancas, presupuesto filtrable con cronograma por meses, la web navegable dentro de la diapositiva, la tabla de programas por columnas, votación de encuadres en clase y el QR de cierre. Flechas o deslizar para avanzar, F pantalla completa, I índice. El PDF original se descarga desde la barra |
 | Otras | `#/proyecto`, `#/preguntas`, `#/contacto`, `#/privacidad` | Sobre el proyecto, preguntas frecuentes, ventanilla y privacidad |
 
 ### Recorrido de demostración
@@ -56,21 +56,13 @@ Cada push a `main` lanza `.github/workflows/deploy.yml`, que construye y publica
 
 ## Identidad visual
 
-Paleta y tipografía de la identidad «Alhama Viva» creada para el vídeo de la E3 (tokens en `src/styles/global.css`):
+La web sigue el estilo de la presentación final del Grupo 14, para que web y diapositivas se vean como una sola pieza:
 
-| Token | Hex | Uso |
-|---|---|---|
-| cream | `#faf5ec` | Fondo |
-| sand | `#e8dfc9` | Fondos secundarios |
-| terra | `#e8704a` | Botón principal (texto night, contraste 6,1:1) |
-| terra-tinta | `#b4471f` | Enlaces sobre cream (5,0:1), variante oscura calculada para AA |
-| teal | `#5fb3ba` | Verificado, gráficos |
-| teal-tinta | `#2a7178` | Texto teal sobre cream (5,1:1) |
-| gold | `#f2b84b` | Luces, cifras destacadas |
-| coral | `#f4a08a` | Acentos |
-| night / navy / deep | `#0b121b` / `#1d2c44` / `#0e1a2b` | Texto y secciones de noche |
-
-Tipografía: Fraunces SemiBold (títulos) y Source Sans 3 (texto), servidas en local desde `assets/fonts` (licencia OFL). Logo: `public/logo.svg` y `public/favicon.svg`.
+- **Tipografía:** Poppins (paquete `@fontsource/poppins`, licencia OFL, servida en local). Títulos en Black/ExtraBold y mayúsculas, interlineado muy cerrado; texto en Regular; antetítulos cortos en Medium; rótulos pequeños en mayúsculas espaciadas.
+- **Color:** blanco y negro. Fondo blanco, texto negro y gris `#555` para el texto secundario; las secciones oscuras son fotos a sangre con un velo negro y texto blanco. Gris `#b5b5b5` solo para lo que es «en especie» o «pendiente». Sin colores de acento.
+- **Foto protagonista:** fotos de Jorge Velasco a sangre en el inicio, en la cabecera de cada página y como fondo de las secciones clave; recortes del pueblo, el puente y el tajo superpuestos al título, como en la portada de la presentación.
+- **Recursos gráficos:** rayas finas sobre columnas numeradas (01, 02…) cuando son una secuencia, botones rectangulares (sólido y contorno), sin sombras ni esquinas redondeadas.
+- Los tokens están en `src/styles/global.css` (se conservan los nombres antiguos, como `--terra` o `--teal`, ahora en negro y gris). Logo de texto y símbolo «AV»: `public/logo.svg` y `public/favicon.svg`.
 
 ## Qué está simulado y qué faltaría para una versión real
 

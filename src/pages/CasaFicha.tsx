@@ -53,6 +53,7 @@ export default function CasaFicha() {
               </button>
             ))}
           </div>
+          <p className="galeria__nota">Fotos ilustrativas de Alhama, de Jorge Velasco. La vivienda y sus datos son simulados.</p>
         </div>
 
         <div className="ficha__cuerpo">

@@ -52,7 +52,7 @@ export default function Casas() {
 
   return (
     <>
-      <CabeceraPagina etiqueta="Casas del programa" titulo="Elige dónde pasar tu mes de prueba">
+      <CabeceraPagina etiqueta="Casas del programa" titulo="Elige dónde pasar tu mes de prueba" foto="iglesia-nieve" posicion="50% 60%">
         Hay {disponibles} casas disponibles ahora y otras reservadas o en estancia. Los precios son orientativos, incluyen suministros y se les descuenta la ayuda de 200 € mientras queden plazas.{' '}
         <Link to="/prueba">¿No sabes cuál? Te ayudamos a elegir.</Link>
       </CabeceraPagina>

@@ -84,7 +84,7 @@ export const useDemo = create<Estado>()(
           estado: 'pendiente',
           verificacion: null,
           semilla: 10 + get().casas.length,
-          fotos: [`${id}/fachada`, `${id}/salon`, `${id}/espacio-trabajo`, `${id}/exterior`],
+          fotos: ['puerta', 'ventana', 'calle-noche', 'olivar-nieve'],
           creadaPorUsuario: true,
         };
         set((s) => ({ casas: [...s.casas, casa], anfitriones: [...s.anfitriones, anfitrion], anfitrionActivo: anfitrionId }));
@@ -174,7 +174,7 @@ export const useDemo = create<Estado>()(
       restablecer: () => set(inicial()),
     }),
     {
-      name: 'alhama-viva-demo-v1',
+      name: 'alhama-viva-demo-v2',
       partialize: (s) => ({ casas: s.casas, anfitriones: s.anfitriones, solicitudes: s.solicitudes, hilos: s.hilos, rol: s.rol, anfitrionActivo: s.anfitrionActivo }),
     },
   ),

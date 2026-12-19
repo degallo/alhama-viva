@@ -69,7 +69,7 @@ export default function Prueba() {
 
   return (
     <>
-      <CabeceraPagina etiqueta="Quiero probar Alhama" titulo="Cuéntanos cómo es tu hogar y te decimos qué casa encaja">
+      <CabeceraPagina etiqueta="Quiero probar Alhama" titulo="Cuéntanos cómo es tu hogar y te decimos qué casa encaja" foto="olivar-nieve" posicion="50% 70%">
         Cinco preguntas, sin registrarte. Te explicamos por qué te recomendamos cada casa, y también lo que no encaja.
       </CabeceraPagina>
 

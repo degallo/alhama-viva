@@ -1,4 +1,4 @@
-import { CabeceraPagina, Luces, fechaLarga, formatear, useTitulo } from '../components/comunes';
+import { CabeceraPagina, Imagen, Luces, fechaLarga, formatear, useTitulo } from '../components/comunes';
 import { campana, fases, presupuesto } from '../data/campana';
 import { hogares } from '../data/hogares';
 import type { FaseHogar } from '../data/tipos';
@@ -21,7 +21,7 @@ export default function Transparencia() {
 
   return (
     <>
-      <CabeceraPagina etiqueta="Transparencia" titulo="Cómo va el piloto, con todas las cifras">
+      <CabeceraPagina etiqueta="Transparencia" titulo="Cómo va el piloto, con todas las cifras" foto="fuente-bn" posicion="50% 55%">
         Datos a {fechaLarga(campana.hoy)}, mes {campana.mesActual} de 12. Contamos hogares que cambian de vida, no visitas a la web.
       </CabeceraPagina>
 
@@ -135,7 +135,8 @@ export default function Transparencia() {
         </div>
       </section>
 
-      <section className="seccion seccion--noche" aria-labelledby="etica">
+      <section className="seccion seccion--foto" aria-labelledby="etica">
+        <div className="fondo"><Imagen clave="ventana-bn" /></div>
         <div className="contenedor">
           <div className="cabecera-seccion">
             <h2 id="etica">Nuestros compromisos</h2>

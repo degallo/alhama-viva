@@ -1,18 +1,16 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
-import { foto, altCasa, textosAlternativos } from '../data/fotos';
-import { Ilustracion, tipoDesdeClave } from './Ilustracion';
+import { foto, altCasa, altDe } from '../data/fotos';
 import type { Anfitrion, Casa, EstadoCasa } from '../data/tipos';
 import { nombreMes } from '../data/campana';
 
 /* ---------- Logo ---------- */
+// Marca tipográfica, como en la presentación: «ALHAMA VIVA» en Poppins Black.
 export function SimboloLogo() {
   return (
     <svg viewBox="0 0 40 40" aria-hidden="true">
-      <rect width="40" height="40" rx="11" fill="#1d2c44" />
-      <polygon points="8,19 20,9 32,19" fill="#e8704a" />
-      <rect x="10.5" y="18.5" width="19" height="14" fill="#faf5ec" />
-      <rect x="17" y="22" width="6" height="7" rx="1" fill="#f2b84b" />
+      <rect width="40" height="40" fill="#161616" />
+      <text x="20" y="27" textAnchor="middle" fontFamily="Poppins, sans-serif" fontWeight="900" fontSize="17" fill="#ffffff" letterSpacing="-0.5">AV</text>
     </svg>
   );
 }
@@ -20,7 +18,6 @@ export function SimboloLogo() {
 export function Logo({ className = 'logo' }: { className?: string }) {
   return (
     <Link to="/" className={className} aria-label="Alhama Viva, inicio">
-      <SimboloLogo />
       <span>Alhama Viva</span>
     </Link>
   );
@@ -34,19 +31,26 @@ export function useTitulo(titulo: string, descripcion?: string) {
   }, [titulo, descripcion]);
 }
 
-/* ---------- Foto o ilustración ---------- */
-export function Imagen({ clave, semilla, alt, pequena, className }: { clave: string; semilla: number; alt?: string; pequena?: boolean; className?: string }) {
-  const src = foto(clave, pequena);
-  const texto = alt ?? textosAlternativos[clave] ?? 'Imagen de Alhama';
-  if (src) return <img src={src} alt={texto} loading="lazy" decoding="async" className={className} />;
-  return <Ilustracion tipo={tipoDesdeClave(clave)} semilla={semilla} titulo={`${texto} (ilustración)`} className={className} />;
+/* ---------- Fotos ---------- */
+export function Imagen({ clave, alt, pequena, className, posicion, eager }: { clave: string; semilla?: number; alt?: string; pequena?: boolean; className?: string; posicion?: string; eager?: boolean }) {
+  return (
+    <img
+      src={foto(clave, pequena)}
+      alt={alt ?? altDe(clave)}
+      loading={eager ? 'eager' : 'lazy'}
+      decoding="async"
+      className={className}
+      style={posicion ? { objectPosition: posicion } : undefined}
+    />
+  );
 }
 
+const encuadres = ['50% 50%', '30% 60%', '70% 40%', '50% 80%'];
 export function ImagenCasa({ casa, indice = 0, pequena }: { casa: Casa; indice?: number; pequena?: boolean }) {
   const subida = casa.fotosSubidas?.[indice];
   const clave = casa.fotos[indice] ?? casa.fotos[0];
-  if (subida) return <img src={subida} alt={altCasa(clave, casa.titulo)} />;
-  return <Imagen clave={clave} semilla={casa.semilla * 10 + indice} alt={altCasa(clave, casa.titulo)} pequena={pequena} />;
+  if (subida) return <img src={subida} alt={`Foto subida por la persona anfitriona: ${casa.titulo}`} />;
+  return <Imagen clave={clave} alt={altCasa(clave, casa.titulo)} pequena={pequena} posicion={encuadres[(casa.semilla + indice) % encuadres.length]} />;
 }
 
 /* ---------- Estado de una casa ---------- */
@@ -60,7 +64,7 @@ export const textoEstado: Record<EstadoCasa, string> = {
 };
 
 export function ChipEstado({ estado }: { estado: EstadoCasa }) {
-  const tono = estado === 'publicada' ? 'chip--teal' : estado === 'pendiente' ? 'chip--gold' : estado === 'en-estancia' ? 'chip--terra' : 'chip--gris';
+  const tono = estado === 'publicada' ? 'chip--solido' : estado === 'pendiente' ? 'chip--discontinuo' : estado === 'en-estancia' ? 'chip--gris-osc' : 'chip--gris';
   return <span className={`chip ${tono}`}>{textoEstado[estado]}</span>;
 }
 
@@ -97,7 +101,7 @@ export function CasaTarjeta({ casa }: { casa: Casa }) {
 }
 
 /* ---------- Avatar ilustrado ---------- */
-const coloresAvatar = { terra: '#e8704a', teal: '#5fb3ba', gold: '#f2b84b', coral: '#f4a08a', navy: '#1d2c44' };
+const coloresAvatar = { terra: '#161616', teal: '#4a4a4a', gold: '#8c8c8c', coral: '#d6d6d6', navy: '#2b2b2b' };
 export function Avatar({ persona, tam = 56 }: { persona: Pick<Anfitrion, 'nombre' | 'color'>; tam?: number }) {
   const iniciales = persona.nombre
     .split(/\s+y\s+|\s+/)
@@ -107,7 +111,7 @@ export function Avatar({ persona, tam = 56 }: { persona: Pick<Anfitrion, 'nombre
     .join('');
   const fondo = coloresAvatar[persona.color];
   return (
-    <span className="avatar" style={{ width: tam, height: tam, background: fondo, color: persona.color === 'navy' ? '#faf5ec' : '#0b121b', fontSize: tam * 0.38 }} aria-hidden="true">
+    <span className="avatar" style={{ width: tam, height: tam, background: fondo, color: persona.color === 'coral' || persona.color === 'gold' ? '#161616' : '#ffffff', fontSize: tam * 0.38 }} aria-hidden="true">
       {iniciales}
     </span>
   );
@@ -171,14 +175,21 @@ export function Luces({ actual, objetivo, enCurso = 0, etiqueta }: { actual: num
 }
 
 /* ---------- Cabecera de página interior ---------- */
-export function CabeceraPagina({ etiqueta, titulo, children }: { etiqueta?: string; titulo: string; children?: ReactNode }) {
+export function CabeceraPagina({ etiqueta, titulo, children, foto: claveFoto, posicion }: { etiqueta?: string; titulo: string; children?: ReactNode; foto?: string; posicion?: string }) {
   return (
-    <header className="pagina-cabecera">
-      <div className="contenedor">
-        {etiqueta && <span className="etiqueta">{etiqueta}</span>}
-        <h1>{titulo}</h1>
+    <header className={`pagina-cabecera ${claveFoto ? 'pagina-cabecera--foto' : ''}`}>
+      <div className="contenedor pagina-cabecera__texto">
+        <div>
+          {etiqueta && <span className="etiqueta">{etiqueta}</span>}
+          <h1>{titulo}</h1>
+        </div>
         {children && <div className="entradilla">{children}</div>}
       </div>
+      {claveFoto && (
+        <figure className="pagina-cabecera__foto">
+          <Imagen clave={claveFoto} posicion={posicion} eager />
+        </figure>
+      )}
     </header>
   );
 }

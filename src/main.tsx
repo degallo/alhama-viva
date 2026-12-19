@@ -22,6 +22,7 @@ const Preguntas = lazy(() => import('./pages/Varias').then((m) => ({ default: m.
 const Contacto = lazy(() => import('./pages/Varias').then((m) => ({ default: m.Contacto })));
 const Privacidad = lazy(() => import('./pages/Varias').then((m) => ({ default: m.Privacidad })));
 const Presentacion = lazy(() => import('./pages/presentacion/Presentacion'));
+const Creditos = lazy(() => import('./pages/Varias').then((m) => ({ default: m.Creditos })));
 const NoEncontrada = lazy(() => import('./pages/Varias').then((m) => ({ default: m.NoEncontrada })));
 
 
@@ -46,6 +47,7 @@ createRoot(document.getElementById('root')!).render(
           <Route path="preguntas" element={<Preguntas />} />
           <Route path="contacto" element={<Contacto />} />
           <Route path="privacidad" element={<Privacidad />} />
+          <Route path="creditos" element={<Creditos />} />
           <Route path="*" element={<NoEncontrada />} />
         </Route>
       </Routes>

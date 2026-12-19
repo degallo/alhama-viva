@@ -3,28 +3,28 @@ import { useCallback, useEffect, useRef, useState, type ComponentType } from 're
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { ChevronLeft, ChevronRight, Download, LayoutGrid, Maximize, Minimize, X } from 'lucide-react';
 import '../../styles/presentacion.css';
-import { D01, D02, D03, D04, D05, D06, D07, D08 } from './social';
-import { D09, D10, D11, D12, D13, D14, D15 } from './politica';
+import { D01, D02, D03, D04, D05, D06, D07, D08, D09, D10, D11, D12, D13, D14, D15, D16 } from './diapositivas';
 import { SimboloLogo, useTitulo } from '../../components/comunes';
 
 interface Diapositiva { t: string; parte: 'Portada' | 'Parte social' | 'Parte política' | 'Cierre'; C: ComponentType; tema: 'noche' | 'claro' }
 
 export const diapositivas: Diapositiva[] = [
-  { t: 'Alhama Viva', parte: 'Portada', C: D01, tema: 'noche' },
+  { t: 'Alhama Viva', parte: 'Portada', C: D01, tema: 'claro' },
   { t: 'Un pueblo que se va apagando', parte: 'Parte social', C: D02, tema: 'noche' },
   { t: 'Y sin embargo, hay una puerta abierta', parte: 'Parte social', C: D03, tema: 'claro' },
   { t: 'Hablamos con hogares, no con individuos', parte: 'Parte social', C: D04, tema: 'claro' },
   { t: 'Lo que frena no es el pueblo: es llegar sin red', parte: 'Parte social', C: D05, tema: 'claro' },
-  { t: 'Antes de mudarte, prueba Alhama durante un mes', parte: 'Parte social', C: D06, tema: 'noche' },
-  { t: 'Cinco palancas para quitarle miedo al cambio', parte: 'Parte social', C: D07, tema: 'claro' },
-  { t: 'Un piloto pequeño, barato y con fecha', parte: 'Parte social', C: D08, tema: 'claro' },
+  { t: 'Antes de mudarte, prueba Alhama un mes', parte: 'Parte social', C: D06, tema: 'noche' },
+  { t: 'Cinco palancas para quitar el miedo al cambio', parte: 'Parte social', C: D07, tema: 'claro' },
+  { t: '4.700 € y doce meses', parte: 'Parte social', C: D08, tema: 'claro' },
   { t: 'No solo lo hemos pensado: lo hemos construido', parte: 'Parte social', C: D09, tema: 'claro' },
   { t: '¿Y si un mes de prueba no basta?', parte: 'Parte política', C: D10, tema: 'noche' },
   { t: 'Nadie propone probar antes de mudarse', parte: 'Parte política', C: D11, tema: 'claro' },
-  { t: '¿Lo entienden como vivienda o como despoblación?', parte: 'Parte política', C: D12, tema: 'claro' },
+  { t: '¿Vivienda o despoblación?', parte: 'Parte política', C: D12, tema: 'claro' },
   { t: 'La protagonista es la propuesta, no el partido', parte: 'Parte política', C: D13, tema: 'claro' },
   { t: 'Un mismo mensaje, público e igual para todos', parte: 'Parte política', C: D14, tema: 'claro' },
   { t: 'Volver a encender las luces del pueblo', parte: 'Cierre', C: D15, tema: 'noche' },
+  { t: 'Fuentes y créditos', parte: 'Cierre', C: D16, tema: 'claro' },
 ];
 
 const ANCHO = 1600;
@@ -121,7 +121,7 @@ export default function Presentacion() {
           <SimboloLogo />
           <span>Volver a la web</span>
         </Link>
-        <span className="pres-titulo">Presentación · Grupo 14</span>
+        <span className="pres-titulo">{d.parte}</span>
         <div className="pres-acciones">
           <span className="pres-cuenta" aria-live="polite">{String(actual + 1).padStart(2, '0')} / {total}</span>
           <button onClick={() => setIndice(true)} aria-label="Ver todas las diapositivas (tecla I)"><LayoutGrid size={18} /><span>Índice</span></button>
@@ -145,13 +145,6 @@ export default function Presentacion() {
         <div className="pres-lienzo" style={{ width: ANCHO, height: ALTO, transform: `translate(-50%, -50%) scale(${escala})` }}>
           <section key={actual} className={`pres-diapo entra-${direccion > 0 ? 'dcha' : 'izda'}`} aria-roledescription="diapositiva" aria-label={`${actual + 1} de ${total}: ${d.t}`}>
             <C />
-            {actual > 0 && actual < total - 1 && (
-              <footer className="d-pie">
-                <span><SimboloLogo /> Alhama Viva · Grupo 14</span>
-                <span>{d.parte}</span>
-                <span>{String(actual + 1).padStart(2, '0')} / {total}</span>
-              </footer>
-            )}
           </section>
         </div>
         <button className="pres-flecha pres-flecha--izda" onClick={() => ir(actual - 1)} disabled={actual === 0} aria-label="Diapositiva anterior"><ChevronLeft /></button>

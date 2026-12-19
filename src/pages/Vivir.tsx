@@ -9,7 +9,7 @@ export default function Vivir() {
 
   return (
     <>
-      <CabeceraPagina etiqueta="Vivir en Alhama" titulo="Cómo es el día a día, con lo bueno y lo que cuesta">
+      <CabeceraPagina etiqueta="Vivir en Alhama" titulo="Cómo es el día a día, con lo bueno y lo que cuesta" foto="sierra-nieve" posicion="50% 55%">
         Alhama es cabecera de comarca: su centro de salud, sus colegios y su instituto dan servicio también a los pueblos de alrededor. Está a 46,8 km de Granada, entre la sierra y los Tajos.
       </CabeceraPagina>
 
@@ -23,12 +23,12 @@ export default function Vivir() {
           <div className="barras" role="img" aria-label={`100 metros cuadrados en Granada frente a ${m2Alhama} en Alhama por el mismo precio`}>
             <div className="barra">
               <span className="barra__nombre">Granada capital</span>
-              <span className="barra__relleno" style={{ width: `${(100 / m2Alhama) * 100}%`, background: 'var(--navy)' }} />
+              <span className="barra__relleno" style={{ width: `${(100 / m2Alhama) * 100}%`, background: 'var(--night)' }} />
               <span className="barra__valor">100 m²</span>
             </div>
             <div className="barra">
               <span className="barra__nombre">Alhama de Granada</span>
-              <span className="barra__relleno" style={{ width: '100%', background: 'var(--terra)' }} />
+              <span className="barra__relleno" style={{ width: '100%', background: '#b5b5b5' }} />
               <span className="barra__valor">{m2Alhama} m²</span>
             </div>
             <p className="peq suave">Y la vivienda en Granada ha subido un {formatear(cifras.subidaGranada, 1)} % en un año.</p>
@@ -89,7 +89,8 @@ export default function Vivir() {
         </div>
       </section>
 
-      <section className="seccion seccion--noche" aria-labelledby="saber">
+      <section className="seccion seccion--foto" aria-labelledby="saber">
+        <div className="fondo"><Imagen clave="carretera-noche" /></div>
         <div className="contenedor">
           <div className="cabecera-seccion">
             <h2 id="saber">Lo que tienes que saber antes de venir</h2>

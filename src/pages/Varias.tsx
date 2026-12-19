@@ -4,12 +4,13 @@ import { CabeceraPagina, useTitulo } from '../components/comunes';
 import { preguntas } from '../data/faq';
 import { campana } from '../data/campana';
 import { useDemo } from '../store';
+import { AUTOR_FOTOS } from '../data/fotos';
 
 export function Proyecto() {
   useTitulo('Sobre el proyecto', 'Alhama Viva es un proyecto académico de marketing social de la Universidad de Granada.');
   return (
     <>
-      <CabeceraPagina etiqueta="Sobre el proyecto" titulo="Un proyecto de marketing social para que Alhama gane vecinos">
+      <CabeceraPagina etiqueta="Sobre el proyecto" titulo="Un proyecto de marketing social para que Alhama gane vecinos" foto="tajo">
         Alhama Viva nace en la asignatura Marketing Social y Político de la Universidad de Granada. Esta web es el prototipo del canal principal de la campaña, simulada en plena marcha.
         <p style={{ marginTop: 20 }}><Link to="/presentacion" className="boton boton--principal">Ver la presentación interactiva</Link></p>
       </CabeceraPagina>
@@ -176,5 +177,37 @@ export function NoEncontrada() {
         <div className="botones"><Link to="/" className="boton boton--principal">Ir al inicio</Link><Link to="/casas" className="boton boton--secundario">Ver casas</Link></div>
       </div>
     </section>
+  );
+}
+
+export function Creditos() {
+  useTitulo('Fuentes y créditos');
+  const fuentesLista = [
+    'INE, vía Foro-Ciudad (2025): población de Alhama de Granada 1950-2025',
+    'IECA – SIMA (2026): pérdida de población 2014-2024, movimientos migratorios y naturales de 2024',
+    'INE (EPA) en InfoJobs (2025): teletrabajo en España',
+    'MITECO (2025): nuevos residentes en municipios de menos de 5.000 habitantes',
+    'Tinsa (2025) y RealAdvisor (2026): precio de la vivienda en Granada capital y en Alhama',
+    'Fotocasa Research (2025): deseo y plan de vivir en un entorno rural',
+    'CIS, estudio 3584 (2026): factores de voto y principales problemas',
+    'Programas electorales de las elecciones del 29-N (análisis propio, entrega E4)',
+  ];
+  return (
+    <>
+      <CabeceraPagina titulo="Fuentes y créditos" />
+      <section className="contenedor creditos">
+        <ol>
+          {fuentesLista.map((f) => <li key={f}>{f}</li>)}
+        </ol>
+        <div>
+          <span className="rotulo">Fotografías</span>
+          <p className="creditos__autor">{AUTOR_FOTOS}</p>
+          <p className="suave peq">Todas las fotos de Alhama de esta web y de la presentación. En las fichas de las casas se usan como fotos ilustrativas: las viviendas, las personas y las cifras de seguimiento son simuladas.</p>
+          <p className="suave peq">Tipografía: Poppins (licencia SIL Open Font License). Mapa: © colaboradores de OpenStreetMap.</p>
+          <p className="suave peq">Prototipo académico del Grupo 14 · Marketing Social y Político · Universidad de Granada.</p>
+        </div>
+      </section>
+      <div style={{ height: 96 }} />
+    </>
   );
 }

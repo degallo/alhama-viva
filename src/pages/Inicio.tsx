@@ -1,11 +1,11 @@
 import { Link } from 'react-router-dom';
-import { PuebloNocturno } from '../components/PuebloNocturno';
 import { CasaTarjeta, Contador, Luces, useTitulo, fechaLarga, Imagen, formatear } from '../components/comunes';
 import { campana, cifras, fuentes } from '../data/campana';
 import { useDemo } from '../store';
 import { agenda } from '../data/agenda';
 import { preguntas } from '../data/faq';
 import { historias } from '../data/historias';
+import { AUTOR_FOTOS } from '../data/fotos';
 
 export default function Inicio() {
   useTitulo('');
@@ -17,84 +17,96 @@ export default function Inicio() {
 
   return (
     <>
-      {/* HERO */}
+      {/* HERO: la maqueta de la diapositiva 9, hecha realidad */}
       <section className="hero" aria-labelledby="hero-titulo">
+        <div className="hero__foto"><Imagen clave="noche-sierra" eager /></div>
         <div className="contenedor hero__fila">
           <div className="hero__texto">
-            <h1 id="hero-titulo">Antes de mudarte, prueba Alhama.</h1>
-            <p className="hero__sub">
-              Un mes en una casa del pueblo, a 46,8 km de Granada. Con un vecino que te abre la puerta y la ventanilla municipal de tu lado. Sin compromiso de quedarte.
-            </p>
+            <span className="rotulo">Alhama Viva</span>
+            <h1 id="hero-titulo">Antes de mudarte, prueba Alhama</h1>
+            <p className="hero__sub">Un mes en una casa del pueblo, a 46,8 km de Granada. Con un vecino que te abre la puerta y la ventanilla municipal de tu lado. Sin compromiso de quedarte.</p>
             <div className="botones">
               <Link to="/casas" className="boton boton--principal">Ver casas disponibles</Link>
               <Link to="/ofrece-tu-casa" className="boton boton--secundario">Ofrecer mi casa</Link>
             </div>
-            <p className="hero__pie">
-              Cada ventana encendida es un hogar de Granada que ya ha venido a conocer Alhama este año. Van <b>{ind.visitas.actual}</b>.
-            </p>
+            <p className="hero__pie">Este año ya han venido <b>{ind.visitas.actual} hogares</b> de Granada a conocer Alhama.</p>
           </div>
         </div>
-        <div className="hero__pueblo">
-          <PuebloNocturno encendidas={ind.visitas.actual} />
+        <p className="credito">Foto: {AUTOR_FOTOS}</p>
+      </section>
+
+      {/* PORTADA: el titular gigante con el pueblo delante, como la diapositiva 1 */}
+      <section className="portada" aria-labelledby="portada-titulo">
+        <div className="contenedor portada__texto">
+          <span className="rotulo">Un mes para probar un pueblo</span>
+          <p>Alhama de Granada ha perdido casi la mitad de sus vecinos desde 1950. Proponemos que los hogares que teletrabajan en Granada vivan un mes en el pueblo antes de decidir.</p>
+        </div>
+        <h2 id="portada-titulo" className="portada__marca">Alhama Viva</h2>
+        <Imagen clave="pueblo-recorte" className="portada__pueblo" alt="Casas de Alhama y la torre de la iglesia tras una nevada" />
+      </section>
+
+      {/* UN PUEBLO QUE SE VA APAGANDO */}
+      <section className="seccion seccion--foto seccion--centrada" aria-labelledby="apagando">
+        <div className="fondo"><Imagen clave="ventana-bn" /></div>
+        <div className="contenedor">
+          <div className="cabecera-seccion centrada">
+            <h2 id="apagando">Un pueblo que se va apagando</h2>
+            <p className="entradilla">De {formatear(cifras.habitantes1950)} vecinos en 1950 a {formatear(cifras.habitantes2025)} en 2025. Con cada casa que se cierra, peligran servicios y comercio.</p>
+          </div>
+          <div className="cifras">
+            <div className="cifra"><span className="cifra__num">−<Contador valor={cifras.perdidaDecada} decimales={1} /><small> %</small></span><span className="cifra__texto">de población en la última década</span></div>
+            <div className="cifra"><span className="cifra__num"><Contador valor={cifras.salidas2024} /> / <Contador valor={cifras.llegadas2024} /></span><span className="cifra__texto">personas que se van y que llegan en 2024</span></div>
+            <div className="cifra"><span className="cifra__num"><Contador valor={cifras.defunciones2024} /> / <Contador valor={cifras.nacimientos2024} /></span><span className="cifra__texto">muertes y nacimientos en 2024</span></div>
+            <div className="cifra"><span className="cifra__num"><Contador valor={cifras.edadMedia} decimales={1} /></span><span className="cifra__texto">años de edad media</span></div>
+          </div>
+          <p className="fuente-pie">Fuentes: {fuentes.poblacion}</p>
         </div>
       </section>
 
-      {/* CIFRAS */}
-      <section className="seccion" aria-labelledby="cuentas">
-        <div className="contenedor">
-          <div className="cabecera-seccion">
-            <h2 id="cuentas">Las cuentas de vivir a 46,8 km de Granada</h2>
-            <p className="entradilla">Más metros por el mismo dinero, el mismo trabajo y un pueblo que necesita vecinos nuevos para mantener su colegio y su centro de salud.</p>
+      {/* Y SIN EMBARGO, HAY UNA PUERTA ABIERTA */}
+      <section className="seccion" aria-labelledby="puerta">
+        <div className="contenedor con-foto">
+          <div>
+            <span className="etiqueta">Lo que juega a favor de Alhama</span>
+            <h2 id="puerta">Y sin embargo, hay una puerta abierta</h2>
+            <div className="cifras cifras--2">
+              <div className="cifra"><span className="cifra__num"><Contador valor={cifras.teletrabajo} decimales={1} /><small> %</small></span><span className="cifra__texto">de las personas ocupadas ya teletrabaja</span><span className="cifra__fuente">{fuentes.teletrabajo}</span></div>
+              <div className="cifra"><span className="cifra__num"><Contador valor={cifras.nuevosRuralesEspana} /></span><span className="cifra__texto">nuevos vecinos en pueblos pequeños en 2024</span><span className="cifra__fuente">{fuentes.rural}</span></div>
+              <div className="cifra"><span className="cifra__num"><Contador valor={cifras.m2Alhama} /><small> €/m²</small></span><span className="cifra__texto">en Alhama, frente a {formatear(cifras.m2Granada)} € en Granada</span><span className="cifra__fuente">{fuentes.vivienda}</span></div>
+              <div className="cifra"><span className="cifra__num"><Contador valor={cifras.kmGranada} decimales={1} /><small> km</small></span><span className="cifra__texto">hasta Granada para los días de oficina</span></div>
+            </div>
+            <p className="destacado">El {cifras.quierenRural} % querría vivir en un pueblo. Solo el {cifras.planeanRural} % lo planea.</p>
+            <p className="suave peq">Sin idealizar: hay poco alquiler, tres autobuses al día y la fibra no llega a todas partes. <Link to="/vivir-en-alhama">Lo que tienes que saber antes de venir</Link></p>
           </div>
-          <div className="cifras">
-            <div className="cifra">
-              <span className="cifra__num"><Contador valor={cifras.m2Alhama} /><small>€/m²</small></span>
-              <span className="cifra__texto">cuesta la vivienda en Alhama, frente a {formatear(cifras.m2Granada)} €/m² en Granada capital.</span>
-              <span className="cifra__fuente">{fuentes.vivienda}</span>
-            </div>
-            <div className="cifra">
-              <span className="cifra__num"><Contador valor={cifras.subidaGranada} decimales={1} /><small>%</small></span>
-              <span className="cifra__texto">ha subido la vivienda en Granada capital en un solo año.</span>
-              <span className="cifra__fuente">{fuentes.vivienda}</span>
-            </div>
-            <div className="cifra">
-              <span className="cifra__num"><Contador valor={cifras.teletrabajo} decimales={1} /><small>%</small></span>
-              <span className="cifra__texto">de las personas ocupadas teletrabajó en 2025. Tu trabajo ya no depende de dónde vives.</span>
-              <span className="cifra__fuente">{fuentes.teletrabajo}</span>
-            </div>
-            <div className="cifra">
-              <span className="cifra__num"><Contador valor={cifras.habitantes2025} /></span>
-              <span className="cifra__texto">vecinos tiene hoy Alhama. En 1950 eran {formatear(cifras.habitantes1950)}.</span>
-              <span className="cifra__fuente">{fuentes.poblacion}</span>
-            </div>
-          </div>
+          <figure className="foto-lateral foto-lateral--alta">
+            <Imagen clave="puerta" />
+          </figure>
         </div>
       </section>
 
       {/* CÓMO FUNCIONA */}
-      <section className="seccion seccion--arena" aria-labelledby="como">
+      <section className="seccion seccion--foto seccion--centrada" aria-labelledby="como">
+        <div className="fondo"><Imagen clave="sierra-nieve" /></div>
         <div className="contenedor">
-          <div className="cabecera-seccion">
-            <h2 id="como">Cómo funciona</h2>
-            <p className="entradilla">Mudarse es difícil de deshacer. Por eso aquí se va por pasos, y en cada uno puedes parar.</p>
+          <div className="cabecera-seccion centrada">
+            <h2 id="como">Antes de mudarte, prueba Alhama un mes</h2>
+            <p className="entradilla">Una estancia de prueba con casa, vecino anfitrión y ventanilla municipal. En cada paso puedes parar.</p>
           </div>
           <ol className="pasos">
             {[
-              ['Conoce', 'Ven un sábado a la visita de exploración: casas abiertas, colegio, centro de salud y coworking, con la intermediaria municipal.'],
-              ['Prueba', 'Vive y teletrabaja un mes en una casa del programa, con un vecino anfitrión y una ayuda de 200 € mientras queden plazas.'],
-              ['Decide', 'Sin compromiso. Si no es para ti, vuelves a Granada con la respuesta. Eso también es un buen resultado.'],
-              ['Quédate', 'Si decides venir, la ventanilla te ayuda con el alquiler a largo plazo, el empadronamiento y el colegio.'],
+              ['Conoce', 'Una visita de exploración para ver el pueblo con calma: casas, colegio, centro de salud y coworking.'],
+              ['Prueba', 'Un mes viviendo y teletrabajando, con un vecino anfitrión y una ayuda de 200 € mientras queden plazas.'],
+              ['Decide', 'Con libertad: decir que no también vale. Vuelves a Granada con la respuesta.'],
+              ['Quédate', 'Ayuda con el alquiler largo, el padrón y el colegio.'],
             ].map(([t, d], i) => (
               <li className="paso" key={t}>
-                <div className="paso__marca">
-                  <span className="paso__num">{i + 1}</span>
-                  <span className="paso__linea" />
-                </div>
+                <span className="paso__num">{String(i + 1).padStart(2, '0')}</span>
                 <h3>{t}</h3>
                 <p>{d}</p>
               </li>
             ))}
           </ol>
+          <p className="objetivos-linea">En doce meses: <b>{ind.visitas.objetivo}</b> hogares visitan · <b>{ind.estancias.objetivo}</b> prueban un mes · <b>{ind.empadronados.objetivo}</b> se empadronan</p>
         </div>
       </section>
 
@@ -102,13 +114,13 @@ export default function Inicio() {
       <section className="seccion" aria-labelledby="destacadas">
         <div className="contenedor">
           <div className="fila-titulo">
-            <div className="cabecera-seccion mb-0">
-              <h2 id="destacadas">Casas para probar este otoño</h2>
-              <p className="entradilla">Cada casa la ha visitado la ventanilla: conexión medida, habitabilidad comprobada y condiciones por escrito.</p>
+            <div>
+              <span className="etiqueta">Comprobadas por la ventanilla</span>
+              <h2 id="destacadas" className="mb-0">Casas para probar este otoño</h2>
             </div>
             <Link to="/casas" className="boton boton--secundario">Ver las {casas.filter((c) => c.estado !== 'retirada').length} casas</Link>
           </div>
-          <div className="rejilla rejilla--3" style={{ marginTop: 36 }}>
+          <div className="rejilla rejilla--3" style={{ marginTop: 40 }}>
             {destacadas.map((c) => (
               <CasaTarjeta key={c.id} casa={c} />
             ))}
@@ -116,37 +128,29 @@ export default function Inicio() {
         </div>
       </section>
 
-      {/* PROPUESTA DE VALOR */}
-      <section className="seccion seccion--papel" aria-labelledby="valor">
-        <div className="contenedor valor">
-          <div>
-            <h2 id="valor">Lo que ganas, contado sin adornos</h2>
-            <p className="entradilla">Y lo que no: el ocio de la ciudad queda a casi cincuenta kilómetros. Por eso proponemos probarlo antes.</p>
+      {/* LO QUE GANAS */}
+      <section className="seccion seccion--arena" aria-labelledby="valor">
+        <div className="contenedor">
+          <div className="cabecera-seccion">
+            <span className="etiqueta">Contado sin adornos</span>
+            <h2 id="valor">Lo que ganas</h2>
           </div>
-          <dl className="valor__lista">
-            <div>
-              <dt>Más casa por menos dinero</dt>
-              <dd>Con lo que pagas por un piso en Granada aquí hay casas con patio, azotea o despacho. Un metro cuadrado cuesta un tercio.</dd>
-            </div>
-            <div>
-              <dt>Tiempo y sitio para trabajar</dt>
-              <dd>Un cuarto para ti, conexión medida y el coworking municipal Termadomo para cuando necesites salir de casa.</dd>
-            </div>
-            <div>
-              <dt>Un sitio donde te conocen</dt>
-              <dd>Vida tranquila, la sierra al lado y vecinos que te saludan por tu nombre al segundo día. La red de acogida está para eso.</dd>
-            </div>
-          </dl>
+          <ol className="columnas">
+            <li className="columna"><span className="columna__num">01</span><h3>Más casa por menos dinero</h3><p>Un metro cuadrado cuesta un tercio que en Granada. Con lo que pagas por un piso hay casas con patio, azotea o despacho.</p></li>
+            <li className="columna"><span className="columna__num">02</span><h3>Tiempo y sitio para trabajar</h3><p>Un cuarto para ti, conexión medida y el coworking municipal Termadomo para cuando necesites salir de casa.</p></li>
+            <li className="columna"><span className="columna__num">03</span><h3>Un sitio donde te conocen</h3><p>Vida tranquila, la sierra al lado y vecinos que te saludan por tu nombre. La red de acogida está para eso.</p></li>
+          </ol>
         </div>
       </section>
 
       {/* PILOTO */}
-      <section className="seccion seccion--noche" aria-labelledby="piloto">
+      <section className="seccion seccion--foto" aria-labelledby="piloto">
+        <div className="fondo"><Imagen clave="calle-noche" /></div>
         <div className="contenedor piloto">
           <div>
             <span className="etiqueta">Mes {campana.mesActual} de 12</span>
             <h2 id="piloto">Así va el piloto</h2>
-            <p className="entradilla">Lo medimos en hogares, no en clics. Estas son las cifras a {fechaLarga(campana.hoy)}.</p>
+            <p className="entradilla">Lo medimos en hogares, no en clics. Cifras a {fechaLarga(campana.hoy)}.</p>
             <Link to="/transparencia" className="boton boton--secundario" style={{ marginTop: 12 }}>Ver todas las cifras</Link>
           </div>
           <div className="progreso">
@@ -168,7 +172,7 @@ export default function Inicio() {
             <div className="leyenda">
               <span><i className="luz luz--on" /> Conseguido</span>
               <span><i className="luz luz--curso" /> En curso</span>
-              <span><i className="luz" /> Objetivo del piloto</span>
+              <span><i className="luz" /> Objetivo</span>
             </div>
           </div>
         </div>
@@ -178,12 +182,12 @@ export default function Inicio() {
       <section className="seccion" aria-labelledby="testimonio">
         <div className="contenedor testimonio">
           <div className="testimonio__img">
-            <Imagen clave={historia.foto} semilla={historia.semilla} />
+            <Imagen clave={historia.foto} />
           </div>
           <figure className="testimonio__texto">
-            <span className="etiqueta" id="testimonio">Primer hogar empadronado</span>
+            <span className="rotulo" id="testimonio">Primer hogar empadronado</span>
             <blockquote>
-              <p>“No era el dinero solo. Era no tener un sitio donde trabajar sin oír la tele del vecino.”</p>
+              <p>«No era el dinero solo. Era no tener un sitio donde trabajar sin oír la tele del vecino.»</p>
             </blockquote>
             <figcaption>
               Laura, que vino un mes con Dani a la casa junto al Tajo y se ha quedado. <Link to={`/historias/${historia.slug}`}>Leer su historia</Link>
@@ -192,17 +196,18 @@ export default function Inicio() {
         </div>
       </section>
 
-      {/* VÍDEO Y AGENDA */}
+      {/* VÍDEO, PRESENTACIÓN Y AGENDA */}
       <section className="seccion seccion--arena" aria-labelledby="agenda-titulo">
         <div className="contenedor video-agenda">
           <div className="video">
             <video controls preload="none" poster={`${base}video/poster.jpg`} playsInline>
               <source src={`${base}video/alhama-viva-e3.mp4`} type="video/mp4" />
             </video>
-            <p className="peq suave">El vídeo de la campaña: por qué Alhama, a quién se dirige y cómo funciona la estancia (3 min).</p>
-            <Link to="/presentacion" className="boton boton--secundario boton--peq">Ver la presentación del proyecto</Link>
+            <p className="peq suave">El vídeo de la campaña (3 min).</p>
+            <Link to="/presentacion" className="boton boton--principal boton--peq">Ver la presentación del proyecto</Link>
           </div>
           <div>
+            <span className="etiqueta">Para conocer el pueblo y a la gente</span>
             <h2 id="agenda-titulo">Próximas actividades</h2>
             <ul className="agenda lista-limpia">
               {agenda.slice(0, 4).map((a) => (
@@ -225,29 +230,29 @@ export default function Inicio() {
 
       {/* VECINOS */}
       <section className="seccion" aria-labelledby="vecinos">
-        <div className="contenedor banda-vecinos">
+        <div className="contenedor con-foto con-foto--recorte">
           <div>
-            <h2 id="vecinos">¿Tienes una casa cerrada en Alhama?</h2>
-            <p className="entradilla">
-              Ábrela un mes a un hogar que viene a probar. La ventanilla visita la casa, conoce a quien llega y firma contigo las condiciones. Puedes retirarla cuando quieras.
-            </p>
+            <span className="etiqueta">Para vecinos de Alhama</span>
+            <h2 id="vecinos">¿Tienes una casa cerrada?</h2>
+            <p className="entradilla">Ábrela un mes a un hogar que viene a probar. La ventanilla visita la casa, conoce a quien llega y firma contigo las condiciones. Puedes retirarla cuando quieras.</p>
+            <div className="botones" style={{ marginTop: 24 }}>
+              <Link to="/ofrece-tu-casa" className="boton boton--principal">Ofrecer mi casa</Link>
+              <Link to="/acogida" className="boton boton--secundario">Ser anfitrión sin casa</Link>
+            </div>
           </div>
-          <div className="botones">
-            <Link to="/ofrece-tu-casa" className="boton boton--principal">Ofrecer mi casa</Link>
-            <Link to="/acogida" className="boton boton--secundario">Ser anfitrión sin casa</Link>
-          </div>
+          <Imagen clave="puente-recorte" className="recorte" />
         </div>
       </section>
 
       {/* PREGUNTAS */}
-      <section className="seccion seccion--papel" aria-labelledby="preguntas">
+      <section className="seccion seccion--arena" aria-labelledby="preguntas">
         <div className="contenedor dos-col">
           <div>
             <h2 id="preguntas">Lo que más nos preguntan</h2>
             <p className="suave">
-              ¿No encuentras tu duda? <Link to="/preguntas">Todas las preguntas</Link> o <Link to="/contacto">escribe a la ventanilla</Link>.
+              ¿Otra duda? <Link to="/preguntas">Todas las preguntas</Link> o <Link to="/contacto">escribe a la ventanilla</Link>.
             </p>
-            <h3 className="socios-titulo">Socios de la campaña</h3>
+            <span className="rotulo" style={{ marginTop: 32 }}>Socios de la campaña</span>
             <ul className="socios lista-limpia">
               <li>Ayuntamiento de Alhama de Granada <span className="suave">(simulado)</span></li>
               <li>Propietarios de viviendas del municipio</li>

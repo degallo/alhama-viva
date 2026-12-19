@@ -23,7 +23,7 @@ export default function Acogida() {
 
   return (
     <>
-      <CabeceraPagina etiqueta="Red de acogida" titulo="Nadie llega solo">
+      <CabeceraPagina etiqueta="Red de acogida" titulo="Nadie llega solo" foto="cueva-noche" posicion="50% 45%">
         En un pueblo, la casa, la información y la confianza pasan de mano en mano. Quien llega de fuera no tiene esas manos. La red de acogida se las presta durante el primer mes.
       </CabeceraPagina>
 
