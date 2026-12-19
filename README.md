@@ -20,6 +20,7 @@ Web publicada: https://degallo.github.io/alhama-viva/
 | Red de acogida | `#/acogida` | Intermediaria, vecinos anfitriones, hacerse anfitrión sin casa y agenda |
 | Historias | `#/historias` | Diario de la campaña |
 | Transparencia | `#/transparencia` | Indicadores frente a objetivos, calendario, presupuesto de 4.700 € y compromisos éticos |
+| Presentación | `#/presentacion` | Las 15 diapositivas del Grupo 14 rehechas como pantallas interactivas: cifras animadas, el pueblo que se apaga, puentes de capital social, cartas del mix que se giran, presupuesto filtrable, la web navegable dentro de la diapositiva, votación de encuadres y cierre con las luces del pueblo. Flechas o deslizar para avanzar, F pantalla completa, I índice. El PDF original se descarga desde la barra |
 | Otras | `#/proyecto`, `#/preguntas`, `#/contacto`, `#/privacidad` | Sobre el proyecto, preguntas frecuentes, ventanilla y privacidad |
 
 ### Recorrido de demostración
