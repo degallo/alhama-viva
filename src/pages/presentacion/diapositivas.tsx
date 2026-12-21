@@ -1,6 +1,6 @@
 // Las 16 diapositivas de la presentación final del Grupo 14, en el mismo estilo:
 // Poppins, blanco y negro, y mucha foto (de Jorge Velasco). Cada una añade algo que se puede pulsar.
-import { useEffect, useState, type ReactNode } from 'react';
+import { useEffect, useState, type CSSProperties, type ReactNode } from 'react';
 import { foto, altDe, AUTOR_FOTOS } from '../../data/fotos';
 import { Cuenta, QR, URL_WEB, num } from './piezas';
 
@@ -302,33 +302,70 @@ export function D08() {
   );
 }
 
-/* 09 · Lo hemos construido */
-const funciones: [string, string][] = [
-  ['Casas con filtros: teletrabajo, conexión, mascotas', '/casas'],
-  ['Recomendador en cinco preguntas', '/prueba'],
-  ['«Ofrece tu casa», verificada por la ventanilla', '/ofrece-tu-casa'],
-  ['Red de vecinos anfitriones', '/acogida'],
-  ['Panel para hogar, anfitrión e intermediario', '/panel'],
-  ['Transparencia: objetivos, presupuesto y fases', '/transparencia'],
+/* 09 · Lo hemos construido: recorrido automático por la web (unos 18 segundos, sin pulsar nada) */
+const tour: { n: string; ruta: string; t: string; d: string; x: number; y: number; v?: number }[] = [
+  { n: 'inicio', ruta: '', t: 'La web de la campaña', d: 'Un mes para probar Alhama, a 46,8 km de Granada', x: 0.1807, y: 0.5334 },
+  { n: 'casas', ruta: '/casas', t: 'Casas con filtros', d: 'Teletrabajo, conexión medida, mascotas, exterior', x: 0.1951, y: 0.8775 },
+  { n: 'ficha', ruta: '/casas/casa-01', t: 'Ficha verificada', d: 'Lo que ha comprobado la ventanilla y la solicitud de estancia', x: 0.7597, y: 0.8008 },
+  { n: 'prueba', ruta: '/prueba', t: 'Recomendador', d: 'Cinco preguntas y las casas que encajan con el hogar', x: 0.678, y: 0.3109 },
+  { n: 'ofrece', ruta: '/ofrece-tu-casa', t: 'Ofrece tu casa', d: 'El vecino la publica paso a paso; la ventanilla la verifica', x: 0.209, y: 0.5609, v: 0.82 },
+  { n: 'panel', ruta: '/panel', t: 'Panel y mensajes', d: 'Hogar y anfitrión hablan antes de llegar', x: 0.5695, y: 0.5183, v: 0.8 },
+  { n: 'transparencia', ruta: '/transparencia', t: 'Transparencia', d: 'Objetivos, presupuesto y fases del piloto', x: 0.7685, y: 0.1312 },
 ];
+const DUR = 2600;
+const ANCHO_P = 860;
+const ALTO_IMG = (ANCHO_P * 1500) / 1440;
+const ALTO_P = 520;
+const despl = (y: number, v = 0.5) => Math.min(Math.max(y * ALTO_IMG - ALTO_P * v, 0), ALTO_IMG - ALTO_P);
+const urlTour = (n: string) => `${import.meta.env.BASE_URL}presentacion/tour/${n}.webp`;
+
 export function D09() {
-  const [ruta, setRuta] = useState('/');
-  const src = `${import.meta.env.BASE_URL}#${ruta}`;
+  const [i, setI] = useState(0);
+  useEffect(() => {
+    tour.forEach((e) => { const im = new Image(); im.src = urlTour(e.n); });
+  }, []);
+  useEffect(() => {
+    const t = setTimeout(() => setI((x) => (x + 1) % tour.length), DUR);
+    return () => clearTimeout(t);
+  }, [i]);
+  const e = tour[i];
+  const s1 = despl(e.y, e.v);
+  const s0 = i === 0 ? 0 : Math.max(0, s1 - 150);
+  const ant = tour[(i + tour.length - 1) % tour.length];
   return (
     <div className="ds ds-d09">
       <h2 className="ds-titulo">No solo lo hemos pensado:<br />lo hemos construido</h2>
       <div className="ds-d09__cuerpo">
         <div className="ds-navegador">
-          <div className="ds-navegador__barra"><i /><i /><i /><span>degallo.github.io/alhama-viva{ruta === '/' ? '' : `/#${ruta}`}</span></div>
-          <iframe key={ruta} src={src} title="La web de Alhama Viva funcionando" loading="lazy" />
+          <div className="ds-navegador__barra"><i /><i /><i /><span>degallo.github.io/alhama-viva{e.ruta ? `/#${e.ruta}` : ''}</span></div>
+          <div className="ds-tour" style={{ height: ALTO_P }}>
+            <img className="ds-tour__img ds-tour__img--ant" src={urlTour(ant.n)} alt="" style={{ transform: `translateY(${-despl(ant.y, ant.v)}px)` }} draggable={false} />
+            <img
+              key={e.n}
+              className="ds-tour__img"
+              src={urlTour(e.n)}
+              alt={`${e.t}: ${e.d}`}
+              style={{ '--s0': `${-s0}px`, '--s1': `${-s1}px`, animationDuration: `${DUR}ms` } as CSSProperties}
+              draggable={false}
+            />
+            <span className="ds-tour__cursor" style={{ left: e.x * ANCHO_P, top: e.y * ALTO_IMG - s1 }} aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="26" height="26"><path d="M4 2l15 9-6.5 1.6L16 20l-3 1.4-3.5-7.3L4 18z" fill="#161616" stroke="#fff" strokeWidth="1.5" strokeLinejoin="round" /></svg>
+              <i key={e.n} />
+            </span>
+            <div className={`ds-tour__rotulo ${e.x < 0.5 ? 'dcha' : ''}`} key={`r-${e.n}`}>
+              <strong>{e.t}</strong>
+              <span>{e.d}</span>
+            </div>
+            <div className="ds-tour__barra" aria-hidden="true">
+              {tour.map((t, k) => <s key={t.n} className={k < i ? 'hecho' : k === i ? 'ahora' : ''} style={k === i ? { animationDuration: `${DUR}ms` } : undefined} />)}
+            </div>
+          </div>
         </div>
         <div>
-          <ol className="ds-lista">
-            {funciones.map(([t, r], i) => (
-              <li key={r}>
-                <button className={ruta === r ? 'activo' : ''} onClick={() => setRuta(ruta === r ? '/' : r)}>
-                  <b>{String(i + 1).padStart(2, '0')}</b>{t}
-                </button>
+          <ol className="ds-lista ds-lista--tour">
+            {tour.slice(1).map((t, k) => (
+              <li key={t.n} className={i === k + 1 ? 'activo' : ''} onClick={() => setI(k + 1)}>
+                <b>{String(k + 1).padStart(2, '0')}</b>{t.t}
               </li>
             ))}
           </ol>
