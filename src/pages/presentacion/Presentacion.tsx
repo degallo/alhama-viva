@@ -24,7 +24,7 @@ export const diapositivas: Diapositiva[] = [
   { t: 'La protagonista es la propuesta, no el partido', parte: 'Parte política', C: D13, tema: 'claro' },
   { t: 'Un mismo mensaje, público e igual para todos', parte: 'Parte política', C: D14, tema: 'claro' },
   { t: 'Volver a encender las luces del pueblo', parte: 'Cierre', C: D15, tema: 'noche' },
-  { t: 'Fuentes y créditos', parte: 'Cierre', C: D16, tema: 'claro' },
+  { t: 'Muchas gracias', parte: 'Cierre', C: D16, tema: 'claro' },
 ];
 
 const ANCHO = 1600;

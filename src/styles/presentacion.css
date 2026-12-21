@@ -1686,3 +1686,20 @@
     transition: none;
   }
 }
+
+/* 16 · Muchas gracias */
+.ds-gracias-final .ds-portada__marca {
+  font-size: 166px;
+  margin-top: 40px;
+}
+.ds-gracias-final__credito {
+  position: absolute;
+  right: 22px;
+  bottom: 16px;
+  z-index: 2;
+  font-size: 12px;
+  font-weight: 500;
+  color: #161616;
+  background: rgba(255, 255, 255, 0.85);
+  padding: 3px 8px;
+}

@@ -571,30 +571,19 @@ export function D15() {
   );
 }
 
-/* 16 · Fuentes y créditos */
-const fuentes = [
-  'INE, vía Foro-Ciudad (2025): población de Alhama de Granada 1950-2025',
-  'IECA – SIMA (2026): pérdida de población 2014-2024, movimientos migratorios y naturales de 2024',
-  'INE (EPA) en InfoJobs (2025): teletrabajo en España',
-  'MITECO (2025): nuevos residentes en municipios de menos de 5.000 habitantes',
-  'Tinsa (2025) y RealAdvisor (2026): precio de la vivienda en Granada capital y en Alhama',
-  'Fotocasa Research (2025): deseo y plan de vivir en un entorno rural',
-  'CIS, estudio 3584 (2026): factores de voto y principales problemas',
-  'Programas electorales de las elecciones del 29-N (análisis propio, entrega E4)',
-];
+/* 16 · Muchas gracias (cierra como abre la portada) */
 export function D16() {
   return (
-    <div className="ds ds-d16">
-      <h2 className="ds-titulo">Fuentes y créditos</h2>
-      <div className="ds-d16__cuerpo">
-        <ul className="ds-fuentes">{fuentes.map((f) => <li key={f}>{f}</li>)}</ul>
-        <div>
-          <p className="ds-rotulo">Fotografías</p>
-          <h3 className="ds-h3">{AUTOR_FOTOS}</h3>
-          <p className="ds-suave">Prototipo web: degallo.github.io/alhama-viva. Las casas, personas y cifras de la web son simuladas.</p>
-          <p className="ds-suave">Diapositiva de apoyo: no forma parte de la exposición.</p>
-        </div>
+    <div className="ds ds-portada ds-gracias-final">
+      <div className="ds-portada__cab">
+        <span>Marketing Social y Político · Universidad de Granada</span>
+        <span>Grupo 14</span>
       </div>
+      <p className="ds-rotulo">Antes de mudarte, prueba Alhama</p>
+      <p className="ds-portada__intro">Javier Benítez Escobedo · Alejandro Manchón Alfonso · Daniel Ruiz García</p>
+      <h2 className="ds-portada__marca">Muchas gracias</h2>
+      <F c="pueblo-recorte" className="ds-portada__pueblo" />
+      <p className="ds-gracias-final__credito">Fotografías: {AUTOR_FOTOS}</p>
     </div>
   );
 }
